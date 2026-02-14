@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Abryl 💙</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  height:100vh;
+  background:radial-gradient(circle at top, #0f3057 0%, #081421 60%, #020a13 100%);
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  transition:background 3s ease;
+}
+
+body::after{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle at center, rgba(79,195,247,0.08), transparent 70%);
+  animation:respirar 8s infinite ease-in-out;
+}
+@keyframes respirar{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+.inicio{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to bottom, #081421, #0f3057);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:20;
+  cursor:pointer;
+  transition:opacity 1.5s ease;
+}
+.inicio h1{
+  font-size:2em;
+  animation:latido 1.5s infinite;
+}
+
+.luna{
+  position:absolute;
+  top:8%;
+  right:8%;
+  width:120px;
+  height:120px;
+  background:radial-gradient(circle, #ffffff 40%, #cce7ff 60%, transparent 70%);
+  border-radius:50%;
+  box-shadow:0 0 80px 30px rgba(173,216,230,0.7);
+}
+
+.estrella{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation:parpadear 2s infinite alternate;
+}
+@keyframes parpadear{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+.fugaz{
+  position:absolute;
+  width:3px;
+  height:120px;
+  background:linear-gradient(white, transparent);
+  opacity:0;
+  transform:rotate(45deg);
+  animation:caer 1.8s ease-out forwards;
+}
+@keyframes caer{
+  0%{opacity:1; transform:translate(0,0) rotate(45deg);}
+  100%{opacity:0; transform:translate(-500px,500px) rotate(45deg);}
+}
+
+/* ESTRELLA FINAL GIGANTE */
+.fugazFinal{
+  position:absolute;
+  width:22px;
+  height:950px;
+  background:linear-gradient(white, rgba(255,255,255,0.02));
+  opacity:0;
+  transform:rotate(45deg);
+  box-shadow:
+    0 0 100px white,
+    0 0 250px #4fc3f7,
+    0 0 400px #4fc3f7;
+  animation:cruzarFinal 6s cubic-bezier(.25,.8,.25,1) forwards;
+  z-index:60;
+}
+
+@keyframes cruzarFinal{
+  0%{
+    opacity:0;
+    transform:translate(0,0) rotate(45deg);
+  }
+  8%{opacity:1;}
+  100%{
+    opacity:0;
+    transform:translate(-140vw,140vh) rotate(45deg);
+  }
+}
+
+.particula{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#4fc3f7;
+  border-radius:50%;
+  opacity:0.9;
+  animation:desvanecer 1.2s linear forwards;
+  pointer-events:none;
+}
+@keyframes desvanecer{
+  to{transform:scale(2.5); opacity:0;}
+}
+
+svg{
+  position:absolute;
+  top:35%;
+  width:95%;
+  max-width:700px;
+  height:auto;
+  z-index:5;
+  transition:opacity 2.5s ease;
+}
+.letra{
+  fill:none;
+  stroke:#4fc3f7;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 12px #4fc3f7);
+  stroke-dasharray:400;
+  stroke-dashoffset:400;
+}
+.animar{
+  animation:escribir 2s forwards ease-in-out;
+}
+@keyframes escribir{
+  to{ stroke-dashoffset:0; }
+}
+
+.final{
+  position:absolute;
+  z-index:10;
+  opacity:0;
+  transition:opacity 3s ease;
+}
+.teamo{
+  font-size:3em;
+  color:#4fc3f7;
+  text-shadow:0 0 30px #4fc3f7, 0 0 70px #4fc3f7;
+}
+.submensaje{
+  font-size:1.3em;
+  margin-top:15px;
+}
+
+.corazon{
+  position:fixed;
+  font-size:25px;
+  animation:caerCorazon linear forwards;
+  pointer-events:none;
+}
+@keyframes caerCorazon{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(110vh); opacity:0;}
+}
+
+.corazonFinal{
+  position:fixed;
+  font-size:32px;
+  animation:caerCorazonFinal linear forwards;
+  pointer-events:none;
+  text-shadow:0 0 15px #ff4d6d;
+}
+@keyframes caerCorazonFinal{
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  100%{transform:translateY(110vh) scale(1.4); opacity:0;}
+}
+
+.flashFinal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+  z-index:100;
+  transition:opacity 0.3s ease;
+}
+
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="inicio" id="inicio">
+  <h1>Toca aquí 💙</h1>
+  <p>Hay algo especial para ti ✨</p>
+</div>
+
+<div class="luna"></div>
+<div id="flashFinal" class="flashFinal"></div>
+
+<svg id="nombre" viewBox="0 0 800 200">
+  <path class="letra" id="l1" d="M50 150 L90 50 L130 150 M70 110 L110 110"/>
+  <path class="letra" id="l2" d="M180 50 L180 150 M180 50 Q250 80 180 110 M180 110 Q250 140 180 150"/>
+  <path class="letra" id="l3" d="M300 50 L300 150 M300 50 Q370 80 300 110 M300 110 L370 150"/>
+  <path class="letra" id="l4" d="M420 50 L470 100 L520 50 M470 100 L470 150"/>
+  <path class="letra" id="l5" d="M580 50 L580 150 L650 150"/>
+</svg>
+
+<div class="final" id="finalMensaje">
+  <div class="teamo" id="teamo"></div>
+  <div class="submensaje" id="submensaje"></div>
+  <div id="extra" style="opacity:0;margin-top:20px;cursor:pointer;">
+    Tócame otra vez 💙
+  </div>
+</div>
+
+<script>
+
+/* Estrellas fondo */
+function crearEstrellas(){
+  for(let i=0;i<300;i++){
+    let estrella=document.createElement("div");
+    estrella.classList.add("estrella");
+    let size=Math.random()*3;
+    estrella.style.width=size+"px";
+    estrella.style.height=size+"px";
+    estrella.style.top=Math.random()*100+"vh";
+    estrella.style.left=Math.random()*100+"vw";
+    estrella.style.animationDuration=(Math.random()*4+2)+"s";
+    document.body.appendChild(estrella);
+  }
+}
+crearEstrellas();
+
+/* Cometas normales */
+function estrellaFugaz(){
+  let fugaz=document.createElement("div");
+  fugaz.classList.add("fugaz");
+  fugaz.style.top=Math.random()*40+"vh";
+  fugaz.style.left=Math.random()*100+"vw";
+  document.body.appendChild(fugaz);
+  setTimeout(()=>{fugaz.remove();},1800);
+}
+setInterval(estrellaFugaz,4000);
+
+/* Lluvia inicial */
+function lluviaCorazones(cantidad){
+  for(let i=0;i<cantidad;i++){
+    setTimeout(()=>{
+      let corazon=document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML="❤️";
+      corazon.style.top="-40px";
+      corazon.style.left=Math.random()*100+"vw";
+      corazon.style.animationDuration=(4+Math.random()*2)+"s";
+      document.body.appendChild(corazon);
+      setTimeout(()=>corazon.remove(),6000);
+    },i*120);
+  }
+}
+
+document.addEventListener("click", function inicioClick(e){
+  const inicio = document.getElementById("inicio");
+  if(inicio){
+    lluviaCorazones(20);
+    inicio.style.opacity=0;
+    setTimeout(()=>{ inicio.remove(); },1500);
+    escribirNombre();
+    document.removeEventListener("click", inicioClick);
+  }
+});
+
+function escribirNombre(){
+  let letras=["l1","l2","l3","l4","l5"];
+  letras.forEach((id,i)=>{
+    setTimeout(()=>{
+      document.getElementById(id).classList.add("animar");
+    }, i*1500);
+  });
+  setTimeout(transicionFinal, 9000);
+}
+
+function escribirTexto(elemento,texto,vel){
+  let i=0;
+  function escribir(){
+    if(i<texto.length){
+      elemento.textContent+=texto.charAt(i);
+      i++;
+      setTimeout(escribir,vel);
+    }
+  }
+  escribir();
+}
+
+function transicionFinal(){
+  document.getElementById("nombre").style.opacity=0;
+  setTimeout(()=>{
+    let final=document.getElementById("finalMensaje");
+    final.style.opacity=1;
+    escribirTexto(document.getElementById("teamo"),"TE AMO 💙",120);
+    setTimeout(()=>{
+      escribirTexto(document.getElementById("submensaje"),
+      "Feliz 14 de febrero mi princesa 💙",60);
+    },2000);
+    setTimeout(()=>{
+      document.getElementById("extra").style.opacity=1;
+    },6000);
+  },2500);
+}
+
+let animacionFinalActiva=false;
+
+function crearParticula(x,y){
+  let p=document.createElement("div");
+  p.classList.add("particula");
+  p.style.left=x+"px";
+  p.style.top=y+"px";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),1200);
+}
+
+function estrellaFinalGigante(){
+  let fugaz=document.createElement("div");
+  fugaz.classList.add("fugazFinal");
+  fugaz.style.top="-10vh";
+  fugaz.style.left="105vw";
+  document.body.appendChild(fugaz);
+
+  let intervalo=setInterval(()=>{
+    let rect=fugaz.getBoundingClientRect();
+    crearParticula(rect.left+10, rect.top+50);
+  },40);
+
+  setTimeout(()=>{
+    clearInterval(intervalo);
+    fugaz.remove();
+    iluminacionFinal();
+    setTimeout(()=>lluviaFinal(130),2500);
+  },6000);
+}
+
+function iluminacionFinal(){
+  const flash=document.getElementById("flashFinal");
+  flash.style.opacity="0.9";
+  setTimeout(()=>flash.style.opacity="0",300);
+
+  document.body.style.background=
+  "radial-gradient(circle at center,#3a6fd8,#000814)";
+
+  document.getElementById("teamo").style.textShadow=
+  "0 0 100px #ffffff, 0 0 200px #4fc3f7, 0 0 300px #4fc3f7";
+}
+
+function lluviaFinal(cantidad){
+  for(let i=0;i<cantidad;i++){
+    setTimeout(()=>{
+      let corazon=document.createElement("div");
+      corazon.classList.add("corazonFinal");
+      corazon.innerHTML="❤️";
+      corazon.style.top="-40px";
+      corazon.style.left=Math.random()*100+"vw";
+      corazon.style.animationDuration=(6+Math.random()*3)+"s";
+      document.body.appendChild(corazon);
+      setTimeout(()=>corazon.remove(),9000);
+    },i*80);
+  }
+}
+
+document.addEventListener("click",function(e){
+  if(animacionFinalActiva) return;
+  if(e.target.id==="extra" || e.target.closest("#extra")){
+    animacionFinalActiva=true;
+    estrellaFinalGigante();
+  }
+});
+
+</script>
+
+</body>
+</html>
